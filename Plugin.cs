@@ -3,6 +3,7 @@ using IPA.Loader;
 using IpaLogger = IPA.Logging.Logger;
 using IPA.Config;
 using IPA.Config.Stores;
+using HarmonyLib;
 
 
 namespace BSPWS;
@@ -27,6 +28,7 @@ internal class Plugin
     {
         Log.Debug("OnApplicationStart");
         CP_SDK.Chat.Service.RegisterExternalService(new WSChatService());
+        Harmony.CreateAndPatchAll(typeof(MRCameraPatches));
     }
 
     [OnExit]
